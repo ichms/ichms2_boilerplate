@@ -1,0 +1,8 @@
+{
+  "style": "default",
+  "typescript": true,
+  "tailwindcss": true,
+  "aliases": {
+    "@/*": "./src/*"
+  }
+}
