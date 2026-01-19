@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const globalsCssPath = path.resolve(__dirname, '../src/app/globals.css');
-const outputJsonPath = path.resolve(__dirname, '../tokens-studio.json');
+const outputJsonPath = path.resolve(__dirname, '../converted/tokens-studio.json');
 
 /**
  * CSS 파일에서 변수 추출
@@ -107,20 +107,42 @@ function resolveVarReference(value, allVars) {
  * Tokens Studio는 color와 number만 지원
  */
 function inferType(varName, value) {
-  // Color
+  // Number 타입 먼저 체크 (font-size, text-size 등)
+  if (
+    varName.includes('font-size') ||
+    varName.includes('text-size') ||
+    varName.includes('font-weight') ||
+    varName.includes('line-height') ||
+    varName.includes('spacing') ||
+    varName.includes('padding') ||
+    varName.includes('gap') ||
+    varName.includes('radius') ||
+    varName.includes('z-index') ||
+    varName.includes('transition')
+  ) {
+    return 'number';
+  }
+  
+  // Color 타입 체크
   if (
     varName.includes('color') ||
     varName.includes('background') ||
-    varName.includes('text') ||
+    varName.includes('text-primary') ||
+    varName.includes('text-secondary') ||
+    varName.includes('text-tertiary') ||
+    varName.includes('text-disabled') ||
+    varName.includes('text-inverse') ||
+    varName.includes('text-link') ||
     varName.includes('border') ||
     varName.includes('surface') ||
+    varName.includes('icon') ||
     value.startsWith('#') ||
     value.startsWith('rgb')
   ) {
     return 'color';
   }
   
-  // 나머지는 모두 number (spacing, radius, font-size, etc.)
+  // 기본은 number
   return 'number';
 }
 

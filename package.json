@@ -19,7 +19,8 @@
     "storybook:build": "storybook build -o storybook-static",
     "storybook:serve": "npx http-server storybook-static -p 6006",
     "storybook:deploy": "npm run build-storybook && echo '✅ Storybook built! Deploy storybook-static/ folder to your hosting.'",
-    "export:tokens-studio": "node scripts/css-to-tokens-studio.js"
+    "export:tokens-studio": "node scripts/css-to-tokens-studio.js",
+    "import:tokens-studio": "node scripts/tokens-studio-to-css.js"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

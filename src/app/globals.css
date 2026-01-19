@@ -68,6 +68,8 @@
   --color-error-800: #991b1b;
   --color-error-900: #7f1d1d;
 
+
+
   /* ==================== Semantic Colors ==================== */
   /* Background */
   --background-primary: var(--color-gray-50);
@@ -116,7 +118,6 @@
   --font-size-xs: 0.75rem;    /* 12px */
   --font-size-sm: 0.875rem;   /* 14px */
   --font-size-base: 1rem;     /* 16px */
-  --font-size-base-3: 1.0625rem; /* 17px */
   --font-size-lg: 1.125rem;   /* 18px */
   --font-size-xl: 1.25rem;    /* 20px */
   --font-size-2xl: 1.5rem;    /* 24px */
@@ -136,6 +137,38 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+
+  /* padding */
+  --padding-0: 0;
+  --padding-1: 0.25rem;   /* 4px */
+  --padding-2: 0.5rem;    /* 8px */
+  --padding-3: 0.75rem;   /* 12px */
+  --padding-4: 1rem;      /* 16px */
+  --padding-5: 1.25rem;   /* 20px */
+  --padding-6: 1.5rem;    /* 24px */
+  --padding-7: 1.75rem;   /* 28px */
+  --padding-8: 2rem;      /* 32px */
+  --padding-10: 2.5rem;   /* 40px */
+  --padding-12: 3rem;     /* 48px */
+  --padding-16: 4rem;     /* 64px */
+  --padding-20: 5rem;     /* 80px */
+  --padding-24: 6rem;     /* 96px */
+
+  /* gap */
+  --gap-0: 0;
+  --gap-1: 0.25rem;   /* 4px */
+  --gap-2: 0.5rem;    /* 8px */
+  --gap-3: 0.75rem;   /* 12px */
+  --gap-4: 1rem;      /* 16px */
+  --gap-5: 1.25rem;   /* 20px */
+  --gap-6: 1.5rem;    /* 24px */
+  --gap-7: 1.75rem;   /* 28px */
+  --gap-8: 2rem;      /* 32px */
+  --gap-10: 2.5rem;   /* 40px */
+  --gap-12: 3rem;     /* 48px */
+  --gap-16: 4rem;     /* 64px */
+  --gap-20: 5rem;     /* 80px */
+  --gap-24: 6rem;     /* 96px */
 
   /* ==================== Spacing (4px based) ==================== */
   --spacing-0: 0;
