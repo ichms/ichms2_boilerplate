@@ -10,3 +10,13 @@
 export { Button, type ButtonProps } from "./Button";
 export { Input, type InputProps } from "./Input";
 export { Badge, type BadgeProps } from "./Badge";
+export {
+  Card,
+  type CardProps,
+  type CardHeaderProps,
+  type CardTitleProps,
+  type CardDescriptionProps,
+  type CardBodyProps,
+  type CardFooterProps,
+  type CardImageProps,
+} from "./Card";
