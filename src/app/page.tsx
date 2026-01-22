@@ -1,23 +1,34 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { AppLayout } from "@/components/layouts";
-import { Button, Badge, Input, Card } from "@/components/primitives";
+import {
+  Button,
+  Badge,
+  Input,
+  Card,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/primitives";
+import {
+  Plus,
+  Download,
+  ChevronRight,
+  Check,
+  Star,
+  AlertCircle,
+  Search,
+  Mail,
+  Eye,
+  Settings,
+  User,
+  LogOut,
+} from "lucide-react";
 
 export default function Home() {
-  const [email, setEmail] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleSubscribe = () => {
-    setIsLoading(true);
-    setTimeout(() => {
-      alert(`구독 신청: ${email}`);
-      setIsLoading(false);
-      setEmail("");
-    }, 1500);
-  };
-
   return (
     <AppLayout
       header={
@@ -31,7 +42,6 @@ export default function Home() {
                 Storybook
               </Button>
             </Link>
-            
           </nav>
         </div>
       }
@@ -44,178 +54,375 @@ export default function Home() {
       <div className="container mx-auto px-4 md:px-6 py-16 md:py-24">
         {/* Hero Section */}
         <section className="max-w-4xl mx-auto text-center mb-20">
-        
-
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-6 leading-tight">
             Figma 디자인 시스템 기반
             <br />
             <span className="text-[var(--color-primary)]">Next.js 보일러플레이트</span>
           </h1>
-
-
-         
-        </section>
-
-        {/* Component Showcase Cards */}
-        <section className="max-w-6xl mx-auto mb-20">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[var(--text-primary)] mb-4">
-              컴포넌트
-            </h2>
-          
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Button Card */}
-            <Card variant="elevated" padding="lg">
-              <Card.Header>
-                <Card.Title>Button</Card.Title>
-                <Card.Description>다양한 스타일과 상태를 지원하는 버튼</Card.Description>
-              </Card.Header>
-              <Card.Body className="mt-4 space-y-3">
-                <Button variant="primary" fullWidth>
-                  Primary Button
-                </Button>
-                <Button variant="outline" fullWidth>
-                  Outline Button
-                </Button>
-                <Button variant="ghost" fullWidth size="sm">
-                  Ghost Button
-                </Button>
-              </Card.Body>
-              
-            </Card>
-
-            {/* Input Card */}
-            <Card variant="elevated" padding="lg">
-              <Card.Header>
-                <Card.Title>Input</Card.Title>
-                <Card.Description>폼 입력을 위한 다양한 인풋 컴포넌트</Card.Description>
-              </Card.Header>
-              <Card.Body className="mt-4 space-y-3">
-                <Input
-                  type="text"
-                  placeholder="기본 입력"
-                />
-                <Input
-                  type="email"
-                  placeholder="이메일 입력"
-                  label="이메일"
-                />
-                <Input
-                  type="text"
-                  placeholder="비활성 상태"
-                  disabled
-                />
-              </Card.Body>
-             
-            </Card>
-
-            {/* Badge Card */}
-            <Card variant="elevated" padding="lg">
-              <Card.Header>
-                <Card.Title>Badge</Card.Title>
-                <Card.Description>상태 표시 및 레이블용 뱃지</Card.Description>
-              </Card.Header>
-              <Card.Body className="mt-4 flex flex-wrap gap-2">
-                <Badge variant="primary">Primary</Badge>
-                <Badge variant="success">Success</Badge>
-                <Badge variant="warning">Warning</Badge>
-                <Badge variant="error">Error</Badge>
-                <Badge variant="secondary">Secondary</Badge>
-                <Badge variant="outline">Outline</Badge>
-              </Card.Body>
-             
-            </Card>
+          <p className="text-lg md:text-xl text-[var(--text-secondary)] mb-8">
+            shadcn/ui와 디자인 토큰을 결합한 완성도 높은 컴포넌트 시스템
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Badge variant="primary" leftElement={<Check size={12} />}>
+              디자인 토큰
+            </Badge>
+            <Badge variant="success" leftElement={<Star size={12} />}>
+              shadcn/ui
+            </Badge>
+            <Badge variant="secondary">Next.js 16+</Badge>
+            <Badge variant="outline">Tailwind v4+</Badge>
           </div>
         </section>
 
-        {/* Interactive Card Examples */}
-        <section className="max-w-6xl mx-auto mb-20">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[var(--text-primary)] mb-4">
-              카드 컴포넌트 예제
-            </h2>
+        {/* Components Showcase */}
+        <section className="max-w-6xl mx-auto space-y-16">
+          {/* Button Component */}
+          <div>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                Button
+              </h2>
+              <p className="text-[var(--text-secondary)]">
+                다양한 variant와 size를 지원하는 버튼 컴포넌트. asChild, 로딩 상태, 아이콘 지원
+              </p>
+            </div>
+            
+            <div className="space-y-6">
+              {/* Variants */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  Variants
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <Button variant="default">Default</Button>
+                  <Button variant="primary">Primary</Button>
+                  <Button variant="secondary">Secondary</Button>
+                  <Button variant="outline">Outline</Button>
+                  <Button variant="ghost">Ghost</Button>
+                  <Button variant="link">Link</Button>
+                  <Button variant="destructive">Destructive</Button>
+                </div>
+              </div>
 
+              {/* Sizes */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  Sizes
+                </h3>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button variant="primary" size="sm">Small</Button>
+                  <Button variant="primary" size="md">Medium</Button>
+                  <Button variant="primary" size="lg">Large</Button>
+                  <Button variant="outline" size="icon">
+                    <Settings size={18} />
+                  </Button>
+                </div>
+              </div>
+
+              {/* With Icons */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  With Icons & Loading
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <Button variant="primary" leftIcon={<Plus size={16} />}>
+                    Add Item
+                  </Button>
+                  <Button variant="outline" rightIcon={<ChevronRight size={16} />}>
+                    Next
+                  </Button>
+                  <Button variant="secondary" leftIcon={<Download size={16} />}>
+                    Download
+                  </Button>
+                  <Button variant="primary" isLoading>
+                    Loading...
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Image Card */}
-            <Card variant="elevated" padding="none">
-              <Card.Image
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop"
-                alt="Team collaboration"
-                aspectRatio="video"
-              />
-              <div className="p-6">
+          {/* Badge Component */}
+          <div>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                Badge
+              </h2>
+              <p className="text-[var(--text-secondary)]">
+                상태 표시 및 레이블용 배지. dot, 아이콘, size variants 지원
+              </p>
+            </div>
+            
+            <div className="space-y-6">
+              {/* Variants */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  Variants
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <Badge variant="default">Default</Badge>
+                  <Badge variant="primary">Primary</Badge>
+                  <Badge variant="secondary">Secondary</Badge>
+                  <Badge variant="success">Success</Badge>
+                  <Badge variant="warning">Warning</Badge>
+                  <Badge variant="error">Error</Badge>
+                  <Badge variant="destructive">Destructive</Badge>
+                  <Badge variant="outline">Outline</Badge>
+                </div>
+              </div>
+
+              {/* Sizes */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  Sizes
+                </h3>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Badge variant="primary" size="sm">Small</Badge>
+                  <Badge variant="primary" size="md">Medium</Badge>
+                  <Badge variant="primary" size="lg">Large</Badge>
+                </div>
+              </div>
+
+              {/* With Features */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  With Dot & Icons
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <Badge variant="success" dot>Online</Badge>
+                  <Badge variant="warning" dot>Away</Badge>
+                  <Badge variant="primary" leftElement={<Star size={12} />}>
+                    Featured
+                  </Badge>
+                  <Badge variant="success" leftElement={<Check size={12} />}>
+                    Verified
+                  </Badge>
+                  <Badge variant="error" leftElement={<AlertCircle size={12} />}>
+                    Critical
+                  </Badge>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Input Component */}
+          <div>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                Input
+              </h2>
+              <p className="text-[var(--text-secondary)]">
+                텍스트 입력 필드. label, error, helperText, 아이콘 지원
+              </p>
+            </div>
+            
+            <div className="space-y-6">
+              {/* Sizes */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  Sizes
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Input size="sm" placeholder="Small input" />
+                  <Input size="md" placeholder="Medium input" />
+                  <Input size="lg" placeholder="Large input" />
+                </div>
+              </div>
+
+              {/* With Label & Error */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  With Label, Error & Helper Text
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Input
+                    label="Email"
+                    type="email"
+                    placeholder="email@example.com"
+                    required
+                  />
+                  <Input
+                    label="Password"
+                    type="password"
+                    placeholder="Enter password"
+                    helperText="At least 8 characters"
+                  />
+                  <Input
+                    label="Username"
+                    placeholder="Enter username"
+                    error="This username is taken"
+                  />
+                </div>
+              </div>
+
+              {/* With Icons */}
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-3">
+                  With Icons
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Input
+                    placeholder="Search..."
+                    leftElement={<Search size={16} />}
+                  />
+                  <Input
+                    type="email"
+                    placeholder="email@example.com"
+                    leftElement={<Mail size={16} />}
+                  />
+                  <Input
+                    type="password"
+                    placeholder="Password"
+                    leftElement={<Eye size={16} />}
+                    rightElement={
+                      <button className="hover:text-[var(--text-primary)]">
+                        <Eye size={16} />
+                      </button>
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Card Component */}
+          <div>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                Card
+              </h2>
+              <p className="text-[var(--text-secondary)]">
+                Compound Component 패턴. variants, interactive, image 지원
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Elevated */}
+              <Card variant="elevated" padding="lg">
                 <Card.Header>
-                  <div className="flex items-center justify-between">
-                    <Card.Title>팀 협업</Card.Title>
-                    <Badge variant="success">활성</Badge>
-                  </div>
-                  <Card.Description>5명의 멤버</Card.Description>
+                  <Card.Title>Elevated Card</Card.Title>
+                  <Card.Description>그림자가 있는 기본 카드</Card.Description>
                 </Card.Header>
                 <Card.Body className="mt-4">
                   <p className="text-sm text-[var(--text-secondary)]">
-                    새로운 프로젝트를 함께 진행하고 있습니다.
+                    기본 스타일의 카드입니다.
                   </p>
                 </Card.Body>
                 <Card.Footer>
-                  <Button variant="primary" size="sm" fullWidth>
-                    자세히 보기
-                  </Button>
+                  <Button variant="primary" size="sm">Action</Button>
                 </Card.Footer>
-              </div>
-            </Card>
+              </Card>
 
-            {/* Stats Card */}
-            <Card variant="filled" padding="lg">
-              <Card.Header>
-                <Card.Title>프로젝트 통계</Card.Title>
-                <Card.Description>실시간 업데이트</Card.Description>
-              </Card.Header>
-              <Card.Body className="mt-6">
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[var(--text-secondary)]">총 사용자</span>
-                    <span className="text-2xl font-bold text-[var(--color-primary)]">1,234</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-[var(--text-secondary)]">활성 사용자</span>
-                    <span className="text-2xl font-bold text-[var(--color-success)]">567</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-[var(--text-secondary)]">만족도</span>
-                    <span className="text-2xl font-bold text-[var(--color-warning)]">89%</span>
-                  </div>
-                </div>
-              </Card.Body>
-            </Card>
+              {/* Outlined */}
+              <Card variant="outlined" padding="lg">
+                <Card.Header>
+                  <Card.Title>Outlined Card</Card.Title>
+                  <Card.Description>테두리가 있는 카드</Card.Description>
+                </Card.Header>
+                <Card.Body className="mt-4">
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    테두리로 구분된 카드입니다.
+                  </p>
+                </Card.Body>
+                <Card.Footer>
+                  <Button variant="outline" size="sm">Action</Button>
+                </Card.Footer>
+              </Card>
 
-            {/* Interactive Card */}
-            <Card
-              variant="outlined"
-              padding="lg"
-              interactive
-              onCardClick={() => alert("카드를 클릭했습니다!")}
-            >
-              <Card.Header>
-                <Card.Title>인터랙티브 카드</Card.Title>
-                <Card.Description>클릭해보세요</Card.Description>
-              </Card.Header>
-              <Card.Body className="mt-4">
-                <p className="text-[var(--text-secondary)]">
-                  이 카드는 클릭 가능합니다. 호버 효과와 클릭 이벤트를 지원합니다.
-                </p>
-              </Card.Body>
-              <Card.Footer>
-                <Badge variant="warning">Interactive</Badge>
-              </Card.Footer>
-            </Card>
+              {/* Interactive */}
+              <Card
+                variant="filled"
+                padding="lg"
+                interactive
+                onCardClick={() => alert("카드 클릭!")}
+              >
+                <Card.Header>
+                  <div className="flex items-center justify-between">
+                    <Card.Title>Interactive</Card.Title>
+                    <Badge variant="warning">Click me</Badge>
+                  </div>
+                  <Card.Description>클릭 가능한 카드</Card.Description>
+                </Card.Header>
+                <Card.Body className="mt-4">
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    이 카드를 클릭해보세요!
+                  </p>
+                </Card.Body>
+              </Card>
+            </div>
+          </div>
+
+          {/* DropdownMenu Component */}
+          <div>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                DropdownMenu
+              </h2>
+              <p className="text-[var(--text-secondary)]">
+                Radix UI 기반 드롭다운 메뉴. 체크박스, 라디오, 서브메뉴 지원
+              </p>
+            </div>
+            
+            <div className="flex flex-wrap gap-4">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline">Open Menu</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem>
+                    <User className="mr-2" />
+                    Profile
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Settings className="mr-2" />
+                    Settings
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    <LogOut className="mr-2" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="primary">Actions</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem>
+                    <Download className="mr-2" />
+                    Download
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Plus className="mr-2" />
+                    Create New
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="text-[var(--color-error)]">
+                    <AlertCircle className="mr-2" />
+                    Delete
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </div>
+
+          {/* Call to Action */}
+          <div className="text-center py-12 border-t border-[var(--border-default)]">
+            <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">
+              더 많은 예제를 확인하세요
+            </h2>
+            <p className="text-[var(--text-secondary)] mb-6">
+              Storybook에서 모든 컴포넌트의 상세한 예제와 문서를 확인할 수 있습니다.
+            </p>
+            <Link href="http://localhost:6006" target="_blank">
+              <Button variant="primary" size="lg" rightIcon={<ChevronRight size={20} />}>
+                Storybook 열기
+              </Button>
+            </Link>
           </div>
         </section>
-
-        
       </div>
     </AppLayout>
   );

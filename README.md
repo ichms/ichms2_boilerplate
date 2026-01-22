@@ -129,7 +129,15 @@ npm run test             # Vitest 실행
 ## 🎨 컴포넌트 사용 예시
 
 ```tsx
-import { Button, Input, Badge } from "@/components/primitives";
+import { 
+  Button, 
+  Input, 
+  Badge,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/primitives";
 
 export default function Example() {
   return (
@@ -146,6 +154,16 @@ export default function Example() {
       <Button variant="primary" size="lg">
         Get Started
       </Button>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">Options</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }
@@ -219,17 +237,25 @@ className="text-sm md:text-base lg:text-lg"
 
 ## 🎯 다음 단계
 
+### 완료된 컴포넌트
+- [x] Button - 기본 버튼 (CVA + 디자인 토큰)
+- [x] Input - 입력 필드 (CVA + 디자인 토큰)
+- [x] Badge - 배지 (CVA + 디자인 토큰)
+- [x] Card - 카드 (CVA + 디자인 토큰)
+- [x] DropdownMenu - 드롭다운 메뉴 (Radix UI + CVA + 디자인 토큰)
+
 ### 추가할 컴포넌트
 - [ ] Checkbox, Radio, Switch
 - [ ] Select, Textarea
 - [ ] Avatar, Skeleton
 - [ ] Icon (래퍼)
 
-### shadcn/ui 컴포넌트 추가
+### shadcn/ui 컴포넌트 추가 방법
 ```bash
+# 기본 추가 후 디자인 토큰 및 CVA 적용 필요
 npx shadcn@latest add dialog
-npx shadcn@latest add dropdown-menu
 npx shadcn@latest add toast
+npx shadcn@latest add popover
 ```
 
 ## 🤝 기여

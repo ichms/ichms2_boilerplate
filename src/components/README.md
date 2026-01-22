@@ -10,11 +10,11 @@ components/
 │   ├── Button/
 │   ├── Input/
 │   ├── Badge/
-│   ├── Icon/
+│   ├── DropdownMenu/
+│   ├── Card/
 │   └── ...
 ├── compounds/      # Molecules - Primitives를 조합한 컴포넌트
 │   ├── SearchBar/
-│   ├── Card/
 │   ├── ListItem/
 │   └── ...
 ├── patterns/       # Organisms - 복잡한 UI 패턴
