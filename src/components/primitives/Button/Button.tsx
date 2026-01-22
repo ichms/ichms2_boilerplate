@@ -90,8 +90,8 @@ const buttonVariants = cva(
       },
       size: {
         sm: "h-8 px-3 text-sm rounded-[var(--radius-sm)]",
-        md: "h-10 px-4 text-base rounded-[var(--radius-lg)]",
-        lg: "h-12 px-6 text-lg rounded-[var(--radius-xl)]",
+        md: "h-10 px-4 text-base rounded-[var(--radius-sm)]",
+        lg: "h-12 px-6 text-lg rounded-[var(--radius-sm)]",
         icon: "h-10 w-10",
       },
       fullWidth: {

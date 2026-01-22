@@ -128,6 +128,8 @@ npm run test             # Vitest 실행
 
 ## 🎨 컴포넌트 사용 예시
 
+### Primitives (기본 컴포넌트)
+
 ```tsx
 import { 
   Button, 
@@ -165,6 +167,29 @@ export default function Example() {
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
+  );
+}
+```
+
+### Patterns (복잡한 UI 패턴)
+
+```tsx
+import { LoginForm } from "@/components/patterns";
+
+export default function LoginPage() {
+  return (
+    <LoginForm
+      showSocialLogin
+      onSubmit={async (data) => {
+        const result = await login(data.email, data.password);
+        if (result.success) {
+          router.push('/dashboard');
+        }
+      }}
+      onSocialLogin={async (provider) => {
+        await signInWithProvider(provider);
+      }}
+    />
   );
 }
 ```
@@ -238,11 +263,24 @@ className="text-sm md:text-base lg:text-lg"
 ## 🎯 다음 단계
 
 ### 완료된 컴포넌트
+
+**Primitives (Atoms)**
 - [x] Button - 기본 버튼 (CVA + 디자인 토큰)
 - [x] Input - 입력 필드 (CVA + 디자인 토큰)
 - [x] Badge - 배지 (CVA + 디자인 토큰)
 - [x] Card - 카드 (CVA + 디자인 토큰)
 - [x] DropdownMenu - 드롭다운 메뉴 (Radix UI + CVA + 디자인 토큰)
+
+**Compounds (Molecules)**
+- [x] EmptyState - 빈 상태 표시 (Icon + Title + Description + Actions)
+
+**Patterns (Organisms)**
+- [x] LoginForm - 로그인 폼 (완전한 기능, 소셜 로그인 지원)
+
+**Layouts (Templates)**
+- [x] AppLayout - 기본 앱 레이아웃
+- [x] AuthLayout - 인증 레이아웃
+- [x] DashboardLayout - 대시보드 레이아웃
 
 ### 추가할 컴포넌트
 - [ ] Checkbox, Radio, Switch

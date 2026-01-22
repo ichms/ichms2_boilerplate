@@ -60,7 +60,7 @@ export default function Home() {
             <span className="text-[var(--color-primary)]">Next.js 보일러플레이트</span>
           </h1>
           <p className="text-lg md:text-xl text-[var(--text-secondary)] mb-8">
-            shadcn/ui와 디자인 토큰을 결합한 완성도 높은 컴포넌트 시스템
+            shadcn/ui와 디자인 토큰을 결합한 컴포넌트 시스템
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Badge variant="primary" leftElement={<Check size={12} />}>
@@ -82,9 +82,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
                 Button
               </h2>
-              <p className="text-[var(--text-secondary)]">
-                다양한 variant와 size를 지원하는 버튼 컴포넌트. asChild, 로딩 상태, 아이콘 지원
-              </p>
+              
             </div>
             
             <div className="space-y-6">
@@ -148,9 +146,6 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
                 Badge
               </h2>
-              <p className="text-[var(--text-secondary)]">
-                상태 표시 및 레이블용 배지. dot, 아이콘, size variants 지원
-              </p>
             </div>
             
             <div className="space-y-6">
@@ -211,9 +206,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
                 Input
               </h2>
-              <p className="text-[var(--text-secondary)]">
-                텍스트 입력 필드. label, error, helperText, 아이콘 지원
-              </p>
+              
             </div>
             
             <div className="space-y-6">
@@ -291,9 +284,6 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
                 Card
               </h2>
-              <p className="text-[var(--text-secondary)]">
-                Compound Component 패턴. variants, interactive, image 지원
-              </p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -358,9 +348,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
                 DropdownMenu
               </h2>
-              <p className="text-[var(--text-secondary)]">
-                Radix UI 기반 드롭다운 메뉴. 체크박스, 라디오, 서브메뉴 지원
-              </p>
+              
             </div>
             
             <div className="flex flex-wrap gap-4">

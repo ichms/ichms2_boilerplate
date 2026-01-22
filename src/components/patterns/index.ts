@@ -1,12 +1,10 @@
 /**
  * Patterns (Organisms)
  * 
- * 복잡한 UI 패턴과 섹션들입니다.
- * - Header, Navigation, Footer
- * - Form, Table
- * - Modal, Dialog 등
+ * 복잡한 UI 패턴들입니다.
+ * - LoginForm, SignupForm, Header, Navigation 등
+ * - 여러 Primitives와 Compounds를 조합
+ * - 완전한 기능 단위
  */
 
-// Export patterns here
-// export { Header } from "./Header";
-// export { Navigation } from "./Navigation";
+export { LoginForm, type LoginFormProps } from "./LoginForm";
