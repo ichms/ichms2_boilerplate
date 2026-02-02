@@ -39,7 +39,7 @@ components/
 ### 2. 컴포넌트 구조
 ```tsx
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { cn } from "@ichms/design-system";
 
 // Variants 정의
 const componentVariants = cva("base-classes", {

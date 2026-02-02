@@ -163,7 +163,7 @@ className="text-sm md:text-base lg:text-lg"
 ```tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { cn } from "@ichms/design-system";
 
 // 1. Variants 정의
 const componentVariants = cva("base-classes", {
@@ -260,7 +260,7 @@ Component/
 #### cn (Class Name 병합)
 
 ```tsx
-import { cn } from "@/lib/utils";
+import { cn } from "@ichms/design-system";
 
 // Tailwind 클래스 충돌 해결
 cn("px-4 py-2", "px-6") // "py-2 px-6"
@@ -280,7 +280,7 @@ className={cn(componentVariants({ variant, size }), className)}
 
 ### Button
 ```tsx
-import { Button } from "@/components/primitives";
+import { Button } from "@ichms/design-system";
 
 <Button variant="primary" size="md">
   Click me
@@ -301,7 +301,7 @@ import { Button } from "@/components/primitives";
 
 ### Input
 ```tsx
-import { Input } from "@/components/primitives";
+import { Input } from "@ichms/design-system";
 
 <Input
   label="Email"
@@ -323,7 +323,7 @@ import { Input } from "@/components/primitives";
 
 ### Badge
 ```tsx
-import { Badge } from "@/components/primitives";
+import { Badge } from "@ichms/design-system";
 
 <Badge variant="primary">New</Badge>
 

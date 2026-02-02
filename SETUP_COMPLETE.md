@@ -20,7 +20,7 @@ Figma 디자인 시스템 사상을 기반으로 한 프로젝트 초기 설정�
 - ✅ Transition Tokens
 - ✅ 다크 모드 지원
 
-**파일:** `src/app/globals.css`
+**파일:** `@ichms/design-system/styles/globals.css`
 
 ### 3. Atomic Design 디렉토리 구조
 ```
